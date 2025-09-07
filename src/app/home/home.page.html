@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Sam Calculatrice</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Écran de la calculatrice -->
+  <div class="ecran">
+    <ion-input [value]="display" readonly></ion-input>
+  </div>
+
+  <!-- Grille des boutons -->
+  <div class="grid">
+    @for (n of numbers; track $index) {
+      <ion-button (click)="appendNumber(n)">
+        {{ n }}
+      </ion-button>
+    }
+
+    <ion-button color="success" (click)="appendOperator('+')">+</ion-button>
+    <ion-button color="danger" (click)="appendOperator('-')">-</ion-button>
+    <ion-button color="warning" (click)="appendOperator('*')">×</ion-button>
+    <ion-button color="tertiary" (click)="appendOperator('/')">÷</ion-button>
+
+    <ion-button color="medium" (click)="clear()">C</ion-button>
+    <ion-button expand="block" color="dark" class="egal" (click)="calculate()">=</ion-button>
+    <ion-item>
+    </ion-item>
+  </div>
+
+</ion-content>
